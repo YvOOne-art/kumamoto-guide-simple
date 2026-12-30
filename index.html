@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fcf6e8" />
+  <title>熊本 12 日旅遊手冊・極簡手機版</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Slim Sticky Top Bar -->
+    <header class="top-bar">
+      <div class="top-row">
+        <div class="top-brand">
+          <img class="top-logo" src="icon.jpg" alt="熊本手冊" width="32" height="32" />
+          <span class="top-title">熊本手冊</span>
+        </div>
+
+        <div class="top-controls">
+          <button class="pill-btn team-trigger" id="teamTriggerBtn" data-action="open-team-sheet" aria-label="切換組別">
+            <span>全部 15 人 ▾</span>
+          </button>
+          <button class="pill-btn clock-trigger" id="clockBtn" data-action="open-time-sheet" aria-label="時間與顯示設定">
+            <span class="dot"></span>
+            <span id="clockText">日本</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Single-Row Date Strip (Shown on Itinerary Tab) -->
+      <div class="date-strip-wrap" id="dateStripWrap">
+        <div class="date-strip" id="dateStrip" role="tablist" aria-label="選擇日期"></div>
+      </div>
+
+      <!-- Tiny Sim Banner (Only shown when simulating time) -->
+      <div class="sim-strip" id="simStrip" hidden>
+        <span id="simStripText">模擬中</span>
+        <button data-action="reset-sim">回即時</button>
+      </div>
+    </header>
+
+    <!-- Main Focused Content (One Clean View at a Time) -->
+    <main class="main-body">
+      <!-- TAB 1: DAILY ITINERARY (One Day Per Screen) -->
+      <section class="tab-view active" id="view-itinerary">
+        <div id="itineraryRoot"></div>
+      </section>
+
+      <!-- TAB 2: 5 PARK MAPS -->
+      <section class="tab-view" id="view-maps">
+        <div class="park-pills" id="parkPills"></div>
+        <div id="parkRoot"></div>
+      </section>
+
+      <!-- TAB 3: PARKING QUICK FINDER -->
+      <section class="tab-view" id="view-parking">
+        <form class="quick-search" id="parkingQuickForm">
+          <input type="text" id="parkingQuickInput" placeholder="輸入景點找附近停車場（如：熊本城、櫻町）" />
+          <div class="quick-search-actions">
+            <button type="submit" class="btn btn-parking">
+              <img class="ico-sm" src="icons/parking.png" alt="" />找停車場
+            </button>
+            <button type="button" id="parkingFlatBtn" class="btn btn-soft">🚐 找平面場</button>
+          </div>
+        </form>
+        <div class="van-note">🚐 大車限高請確認 <strong>2.0m–2.1m 以上</strong>，避開 1.55m 機械塔。</div>
+        <div id="parkingRoot"></div>
+      </section>
+
+      <!-- TAB 4: ESSENTIAL INFO & CHECKLIST -->
+      <section class="tab-view" id="view-info">
+        <div id="infoRoot"></div>
+        <div class="full-ver-link">
+          <a href="https://yvoone-art.github.io/kumamoto-guide/" target="_blank" rel="noopener">切換至完整圖文版手冊 ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean 4-Tab Mobile Bottom Bar -->
+    <nav class="bottom-nav" aria-label="主導覽">
+      <button class="nav-btn active" data-action="switch-tab" data-tab="itinerary">
+        <img src="icons/calender.png" alt="" />
+        <span>行程</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="maps">
+        <img src="icons/map.png" alt="" />
+        <span>園區圖</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="parking">
+        <img src="icons/parking.png" alt="" />
+        <span>停車場</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="info">
+        <img src="icons/list.png" alt="" />
+        <span>資訊</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Universal Bottom Sheet (Details / Parking / Team / Time Settings) -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="sheetTitle">詳情</h3>
+        <button class="sheet-close" data-action="close-sheet" aria-label="關閉">×</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
